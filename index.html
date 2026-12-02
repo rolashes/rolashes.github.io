@@ -604,7 +604,7 @@ upd();
   var photos=Array.from(source.children),mobile=window.matchMedia('(max-width:600px)');
   function buildWheel(){
     track.innerHTML='';
-    var total=mobile.matches?21:35;
+    var total=35;
     for(var i=0;i<total;i++){
       var card=photos[i%photos.length].cloneNode(true);
       card.style.setProperty('--angle',(i*360/total)+'deg');
