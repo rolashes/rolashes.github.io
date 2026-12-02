@@ -196,7 +196,9 @@ section{padding:clamp(80px,12vw,150px) 0}
 .tip em{display:block;font:400 .98rem/1.45 var(--sans);font-style:normal;opacity:.78;margin-top:12px}
 
 /* galería horizontal de trabajos */
-.ig-work{background:var(--soft);overflow:hidden;padding:clamp(34px,4vw,54px) 0}
+.ig-work{position:relative;isolation:isolate;background:transparent;overflow:hidden;padding:clamp(34px,4vw,54px) 0}
+.ig-work::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--soft);clip-path:polygon(0 12%,8% 8%,16% 4.5%,25% 2%,35% .5%,50% 0,65% .5%,75% 2%,84% 4.5%,92% 8%,100% 12%,100% 100%,92% 96%,84% 93%,75% 90.5%,65% 89%,50% 88%,35% 89%,25% 90.5%,16% 93%,8% 96%,0 100%)}
+@media(max-width:600px){.ig-work::before{clip-path:polygon(0 9%,12% 5%,25% 2%,38% .5%,50% 0,62% .5%,75% 2%,88% 5%,100% 9%,100% 100%,88% 97%,75% 95%,62% 93.5%,50% 91%,38% 93.5%,25% 95%,12% 97%,0 100%)}}
 .gallery-rail{overflow:hidden;padding:54px 0 66px;width:100vw;position:relative;left:50%;transform:translateX(-50%)}
 .gallery-track{display:flex;width:max-content;will-change:transform;animation:gallery-marquee 42s linear infinite}
 .gallery-set{display:flex;flex:none;gap:16px;padding-right:16px}
