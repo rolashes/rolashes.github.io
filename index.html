@@ -203,15 +203,15 @@ section{padding:clamp(80px,12vw,150px) 0}
 .gallery-track{display:flex;width:max-content;will-change:transform;animation:gallery-marquee 42s linear infinite}
 .gallery-set{display:flex;flex:none;gap:16px;padding-right:16px}
 /* Las fotografías recorren un arco más marcado: bajan en los extremos y ascienden hacia el centro. */
-.gallery-item:nth-child(1){transform:translateY(52px) rotate(-6deg)}
-.gallery-item:nth-child(2){transform:translateY(30px) rotate(-5deg)}
-.gallery-item:nth-child(3){transform:translateY(10px) rotate(-2.5deg)}
+.gallery-item:nth-child(1){transform:translateY(52px) rotate(0deg)}
+.gallery-item:nth-child(2){transform:translateY(30px) rotate(-4deg)}
+.gallery-item:nth-child(3){transform:translateY(10px) rotate(-2deg)}
 .gallery-item:nth-child(4){transform:translateY(0) rotate(0)}
-.gallery-item:nth-child(5){transform:translateY(10px) rotate(2.5deg)}
-.gallery-item:nth-child(6){transform:translateY(30px) rotate(5deg)}
-.gallery-item:nth-child(7){transform:translateY(52px) rotate(6deg)}
+.gallery-item:nth-child(5){transform:translateY(10px) rotate(2deg)}
+.gallery-item:nth-child(6){transform:translateY(30px) rotate(4deg)}
+.gallery-item:nth-child(7){transform:translateY(52px) rotate(0deg)}
 .gallery-item{transition:transform .5s ease}
-@media(max-width:600px){.gallery-rail{padding:34px 0 46px}.gallery-item:nth-child(1){transform:translateY(34px) rotate(-5deg)}.gallery-item:nth-child(2){transform:translateY(20px) rotate(-4deg)}.gallery-item:nth-child(3){transform:translateY(7px) rotate(-2deg)}.gallery-item:nth-child(4){transform:translateY(0) rotate(0)}.gallery-item:nth-child(5){transform:translateY(7px) rotate(2deg)}.gallery-item:nth-child(6){transform:translateY(20px) rotate(4deg)}.gallery-item:nth-child(7){transform:translateY(34px) rotate(5deg)}}
+@media(max-width:600px){.gallery-rail{padding:34px 0 46px}.gallery-item:nth-child(1){transform:translateY(34px) rotate(0deg)}.gallery-item:nth-child(2){transform:translateY(20px) rotate(-3deg)}.gallery-item:nth-child(3){transform:translateY(7px) rotate(-1.5deg)}.gallery-item:nth-child(4){transform:translateY(0) rotate(0)}.gallery-item:nth-child(5){transform:translateY(7px) rotate(1.5deg)}.gallery-item:nth-child(6){transform:translateY(20px) rotate(3deg)}.gallery-item:nth-child(7){transform:translateY(34px) rotate(0deg)}}
 @keyframes gallery-marquee{to{transform:translateX(-50%)}}
 .gallery-item{position:relative;display:block;flex:0 0 clamp(205px,24vw,300px);height:clamp(255px,30vw,355px);min-width:0;overflow:hidden;border-radius:3px;background:var(--granate)}
 .gallery-item img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -348,7 +348,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="ig-work" id="trabajos" aria-label="Galería de trabajos">
   <div class="wrap">
-    <div class="gallery-rail" tabindex="0" aria-label="Carrusel automático de trabajos. Se pausa al pasar el cursor o al navegar con el teclado.">
+    <div class="gallery-rail" tabindex="0" aria-label="Carrusel automático de trabajos en movimiento continuo.">
       <div class="gallery-track">
         <div class="gallery-set">
           <div class="gallery-item"><img src="assets/galeria/ro-lashes-01.webp" alt="Extensiones de pestañas, trabajo de RO Lashes" loading="lazy"></div>
