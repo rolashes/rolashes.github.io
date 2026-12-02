@@ -196,27 +196,16 @@ section{padding:clamp(80px,12vw,150px) 0}
 .tip em{display:block;font:400 .98rem/1.45 var(--sans);font-style:normal;opacity:.78;margin-top:12px}
 
 /* galería horizontal de trabajos */
-.ig-work{position:relative;isolation:isolate;background:transparent;overflow:hidden;padding:clamp(34px,4vw,54px) 0}
-.ig-work::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--soft);clip-path:polygon(0 12%,8% 8%,16% 4.5%,25% 2%,35% .5%,50% 0,65% .5%,75% 2%,84% 4.5%,92% 8%,100% 12%,100% 100%,92% 96%,84% 93%,75% 90.5%,65% 89%,50% 88%,35% 89%,25% 90.5%,16% 93%,8% 96%,0 100%)}
-@media(max-width:600px){.ig-work::before{clip-path:polygon(0 9%,12% 5%,25% 2%,38% .5%,50% 0,62% .5%,75% 2%,88% 5%,100% 9%,100% 100%,88% 97%,75% 95%,62% 93.5%,50% 91%,38% 93.5%,25% 95%,12% 97%,0 100%)}}
-.gallery-rail{overflow:hidden;padding:54px 0 66px;width:100vw;position:relative;left:50%;transform:translateX(-50%)}
-.gallery-track{display:flex;width:max-content;will-change:transform;animation:gallery-marquee 42s linear infinite}
-.gallery-set{display:flex;flex:none;gap:16px;padding-right:16px}
-/* Las fotografías recorren un arco más marcado: bajan en los extremos y ascienden hacia el centro. */
-.gallery-item:nth-child(1){transform:translateY(52px) rotate(0deg)}
-.gallery-item:nth-child(2){transform:translateY(30px) rotate(-4deg)}
-.gallery-item:nth-child(3){transform:translateY(10px) rotate(-2deg)}
-.gallery-item:nth-child(4){transform:translateY(0) rotate(0)}
-.gallery-item:nth-child(5){transform:translateY(10px) rotate(2deg)}
-.gallery-item:nth-child(6){transform:translateY(30px) rotate(4deg)}
-.gallery-item:nth-child(7){transform:translateY(52px) rotate(0deg)}
-.gallery-item{transition:transform .5s ease}
-@media(max-width:600px){.gallery-rail{padding:34px 0 46px}.gallery-item:nth-child(1){transform:translateY(34px) rotate(0deg)}.gallery-item:nth-child(2){transform:translateY(20px) rotate(-3deg)}.gallery-item:nth-child(3){transform:translateY(7px) rotate(-1.5deg)}.gallery-item:nth-child(4){transform:translateY(0) rotate(0)}.gallery-item:nth-child(5){transform:translateY(7px) rotate(1.5deg)}.gallery-item:nth-child(6){transform:translateY(20px) rotate(3deg)}.gallery-item:nth-child(7){transform:translateY(34px) rotate(0deg)}}
-@keyframes gallery-marquee{to{transform:translateX(-50%)}}
-.gallery-item{position:relative;display:block;flex:0 0 clamp(205px,24vw,300px);height:clamp(255px,30vw,355px);min-width:0;overflow:hidden;border-radius:3px;background:var(--granate)}
-.gallery-item img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ig-work{position:relative;isolation:isolate;background:var(--soft);overflow:hidden;padding:0}
+.ig-work::before{display:none}
+.gallery-rail{position:relative;left:50%;transform:translateX(-50%);width:100vw;height:calc(var(--wheel-radius)*2);overflow:hidden;display:grid;place-items:center;--wheel-radius:min(42vw,620px)}
+.gallery-track{position:relative;width:100%;height:100%;will-change:transform;transform-origin:50% 50%;animation:gallery-wheel-spin 110s linear infinite}
+.gallery-set{display:contents}
+.gallery-item{position:absolute;left:50%;top:50%;display:block;width:clamp(76px,8vw,112px);height:clamp(104px,11vw,154px);overflow:hidden;border-radius:10px;background:var(--granate);transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(-1 * var(--wheel-radius)));transform-origin:center;backface-visibility:hidden}
+.gallery-item img{width:100%;height:100%;display:block;object-fit:cover}
 .gallery-item::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(35,5,8,.25));opacity:.75}
-@media(max-width:600px){.gallery-set{gap:12px;padding-right:12px}.gallery-item{flex-basis:68vw;height:84vw;max-height:360px}}
+@keyframes gallery-wheel-spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.gallery-rail{--wheel-radius:56vw}.gallery-item{width:15vw;height:20vw;border-radius:6px}}
 @media(prefers-reduced-motion:reduce){.gallery-track{animation:none}}
  
 /* contacto */
@@ -348,7 +337,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="ig-work" id="trabajos" aria-label="Galería de trabajos">
   <div class="wrap">
-    <div class="gallery-rail" tabindex="0" aria-label="Carrusel automático de trabajos en movimiento continuo.">
+    <div class="gallery-rail" tabindex="0" aria-label="Galería circular de trabajos en movimiento continuo.">
       <div class="gallery-track">
         <div class="gallery-set">
           <div class="gallery-item"><img src="assets/galeria/ro-lashes-01.webp" alt="Extensiones de pestañas, trabajo de RO Lashes" loading="lazy"></div>
@@ -606,14 +595,26 @@ upd();
   $('play').onclick=start;
 })();
 
-// Galería automática en bucle
+// Galería circular: las fotografías recorren una órbita cerrada y continua
 (function(){
-  var rail=document.querySelector('.gallery-rail'),track=rail.querySelector('.gallery-track'),set=track.querySelector('.gallery-set');
-  var duplicate=set.cloneNode(true);
-  duplicate.setAttribute('aria-hidden','true');
-  duplicate.inert=true;
-  track.appendChild(duplicate);
-})();;
+  var rail=document.querySelector('.gallery-rail');
+  if(!rail)return;
+  var track=rail.querySelector('.gallery-track'),source=track.querySelector('.gallery-set');
+  var photos=Array.from(source.children),mobile=window.matchMedia('(max-width:600px)');
+  function buildWheel(){
+    track.innerHTML='';
+    var total=mobile.matches?14:28;
+    for(var i=0;i<total;i++){
+      var card=photos[i%photos.length].cloneNode(true);
+      card.style.setProperty('--angle',(i*360/total)+'deg');
+      if(i>=photos.length){card.setAttribute('aria-hidden','true');card.inert=true;}
+      track.appendChild(card);
+    }
+  }
+  buildWheel();
+  if(mobile.addEventListener)mobile.addEventListener('change',buildWheel);
+  else mobile.addListener(buildWheel);
+})();
 
 // tema claro / oscuro: por defecto el del dispositivo; el botón guarda la elección del visitante
 (function(){
