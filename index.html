@@ -198,7 +198,7 @@ section{padding:clamp(80px,12vw,150px) 0}
 /* galería horizontal de trabajos */
 .ig-work{position:relative;isolation:isolate;background:var(--soft);overflow:hidden;padding:0}
 .ig-work::before{display:none}
-.gallery-rail{position:relative;left:50%;transform:translateX(-50%);width:100vw;height:calc(var(--wheel-radius) + var(--wheel-card-height));overflow:hidden;--wheel-radius:min(42vw,620px);--wheel-card-height:clamp(104px,11vw,154px)}
+.gallery-rail{position:relative;left:50%;transform:translateX(-50%);width:100vw;height:calc(var(--wheel-card-height) + var(--wheel-radius)*.16);overflow:hidden;--wheel-radius:min(42vw,620px);--wheel-card-height:clamp(104px,11vw,154px)}
 .gallery-track{position:absolute;left:0;top:calc(var(--wheel-card-height)/2);width:100%;height:calc(var(--wheel-radius)*2);will-change:transform;transform-origin:50% 50%;animation:gallery-wheel-spin 110s linear infinite}
 .gallery-set{display:contents}
 .gallery-item{position:absolute;left:50%;top:50%;display:block;width:clamp(76px,8vw,112px);height:var(--wheel-card-height);overflow:hidden;border-radius:10px;background:var(--granate);transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(-1 * var(--wheel-radius)));transform-origin:center;backface-visibility:hidden}
